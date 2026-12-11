@@ -33,3 +33,27 @@ function criarCard(item) {
 
     return card;
 }
+
+function aplicarFiltros() {
+    const textoBusca = busca.value.trim().toLowerCase()
+        .normalize("NFD").replace(/\p{Diacritic}/gu, "");
+    const tipoFiltro = filtro.value;
+
+    const visiveis = itens.filter(item => {
+        const nomeNormalizado = item.nome.toLowerCase().normalize("NFD")
+            .replace(/\p{Diacritic}/gu, "");
+        return nomeNormalizado.includes(textoBusca)
+            && (!tipoFiltro || item.tipo === tipoFiltro);
+    });
+
+    totalPokemon.textContent = String(itens.length).padStart(2, "0");
+    textoNota.textContent = !visiveis.length
+        ? (itens.length ? "Nenhum Pokémon corresponde à busca." : "Seu time ainda está vazio.")
+        : textoBusca || tipoFiltro
+            ? `Exibindo ${visiveis.length} de ${itens.length} Pokémon.`
+            : itens.length === 1
+                ? "1 Pokémon cadastrado no seu time."
+                : `${itens.length} Pokémon cadastrados no seu time.`;
+
+    renderizarLista(visiveis);
+}
