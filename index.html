@@ -7,100 +7,108 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header class="header">
-        <div class="container">
-            <p class="identificacao">Faça seu time de Pokémon</p>
-            <h1 class="titulo">Time Pokémon</h1>
-            <p class="subtitulo">Monte seu time de Pokémon e veja suas características.</p>
-            <button id="btn-tema" class="botao botao--secundario" type="button">Alternar destaque</button>
+    </head>
+<body>
+  <header id="cabecalho">
+    <div class="largura barra">
+      <strong id="nome-sistema" class="marca">
+        <span class="marca-icone" aria-hidden="true">◉</span> PokéTime
+      </strong>
+      <div class="acoes-topo">
+        <span class="rotulo">Gerenciador de equipe</span>
+        <button id="botao-tema" type="button">☾ Tema escuro</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="tela-principal" class="largura">
+    <section id="mensagem" aria-labelledby="titulo-pagina">
+      <span class="rotulo">Registro de treinador</span>
+      <h1 id="titulo-pagina">Monte seu time Pokémon</h1>
+      <p>Cadastre seus Pokémon, acompanhe seus níveis e organize sua equipe em um só lugar.</p>
+    </section>
+
+    <div id="conteudo-principal">
+      <form id="form-cadastro" aria-labelledby="titulo-cadastro">
+        <div>
+          <span class="rotulo">Cadastro</span>
+          <h2 id="titulo-cadastro">Novo Pokémon</h2>
+          <p id="descricao-cadastro">Preencha os dados para adicionar um Pokémon ao time.</p>
         </div>
-    </header>
+        <label class="campo" for="nome">Nome
+          <input id="nome" maxlength="40" required placeholder="Ex.: Pikachu">
+        </label>
+        <label class="campo" for="tipo">Tipo
+          <select id="tipo" required>
+            <option value="">Selecione um tipo</option>
+          </select>
+        </label>
+        <label class="campo" for="nivel">Nível
+          <input id="nivel" type="number" min="1" max="100" step="1"
+                 required placeholder="Ex.: 25">
+        </label>
+        <button id="btn-adicionar" class="principal" type="submit">＋ Adicionar ao time</button>
+        <button id="btn-cancelar" type="button" hidden>Cancelar edição</button>
+      </form>
 
-    <main class="container">
-        <section class="painel-filtros">
-            <div class="campo">
-                <label for="campo-busca">Buscar Pokémon</label>
-                <input id="campo-busca" type="search" placeholder="Digite o nome do Pokémon ...">
-            </div>
-            <div class="campo">
-                <label for="filtro-tipo">Filtrar por tipo</label>
-                <select id="filtro-tipo">
-                    <option value="todos">Todos os tipos</option>
-                    <option value="normal">Normal</option>
-                    <option value="fogo">Fogo</option>
-                    <option value="agua">Água</option>
-                    <option value="eletrico">Elétrico</option>
-                    <option value="planta">Planta</option>
-                    <option value="gelo">Gelo</option>
-                    <option value="lutador">Lutador</option>
-                    <option value="venenoso">Venenoso</option>
-                    <option value="terra">Terra</option>
-                    <option value="voador">Voador</option>
-                    <option value="psiquico">Psíquico</option>
-                    <option value="inseto">Inseto</option>
-                    <option value="pedra">Pedra</option>
-                    <option value="fantasma">Fantasma</option>
-                    <option value="dragao">Dragão</option>
-                    <option value="sombrio">Sombrio</option>
-                    <option value="aço">Aço</option>
-                    <option value="fada">Fada</option>
-                </select>
-            </div>
-            <button id="btn-limpar" class="botao" type="button">Limpar filtros</button>
-        </section>
-        
+      <section id="equipe" aria-labelledby="titulo-equipe">
+        <div class="cabecalho-equipe">
+          <div>
+            <span class="rotulo">Sua coleção</span>
+            <h2 id="titulo-equipe">Meu time</h2>
+          </div>
+          <span id="contador"><strong id="total-pokemon">03</strong> Pokémon</span>
+        </div>
+        <div class="barra-ferramentas">
+          <input id="busca" type="search" aria-label="Buscar por nome"
+                 placeholder="Buscar por nome">
+          <select id="filtro" aria-label="Filtrar por tipo">
+            <option value="">Todos os tipos</option>
+          </select>
+        </div>
+        <div id="lista-pokemon"></div>
+        <p id="texto-nota" role="status"></p>
+      </section>
+    </div>
+  </main>
 
-        <p id="mensagem" class="mensagem" role="status">
-            Explore os Pokémon disponíveis.
+  <footer id="rodape">
+    <div class="largura barra">
+      <strong class="marca"><span class="marca-icone" aria-hidden="true">◉</span> PokéTime</strong>
+      <div><span class="rotulo">Integrantes</span> ·
+        <span id="nomes-grupo">José Miguel / Pedro Cartaxo / Raul Alves / Rodrigo Cardoso</span>
+      </div>
+    </div>
+  </footer>
+
+  <template id="card-pokemon">
+    <article class="card-pokemon">
+      <div class="painel-pokedex">
+        <img alt="" hidden>
+        <span class="sem-sprite" aria-hidden="true">◉</span>
+      </div>
+      <div class="dados-pokemon">
+        <div class="linha-card">
+          <h3 class="titulo-pokemon"></h3>
+          <small class="numero-pokedex"></small>
+        </div>
+        <p class="informacoes-pokemon">
+          <span class="tipo-pokemon"></span>
+          <span class="nivel-pokemon"></span>
         </p>
+        <div class="acoes-card">
+          <button type="button" data-acao="editar">Editar</button>
+          <button type="button" data-acao="remover">Remover</button>
+        </div>
+      </div>
+    </article>
+  </template>
 
-        <section id="lista-pokemon" class="grade-pokemon" aria-label="Lista de Pokémon">
-            
-        </section>
-
-        <section class="painel-cadastro">
-            <h2>Adicionar Pokémon ao Time</h2>
-            <form id="form-cadastro">
-                <div class="campo">
-                    <label for="nome-pokemon">Nome do Pokémon</label>
-                    <input id="nome-pokemon" type="text" required>
-                </div>
-                <div class="campo">
-                    <label for="tipo-pokemon">Tipo do Pokémon</label>
-                    <select id="tipo-pokemon" required>
-                        <option value="">Selecione o tipo</option>
-                        <option value="normal">Normal</option>
-                        <option value="fogo">Fogo</option>
-                        <option value="agua">Água</option>
-                        <option value="eletrico">Elétrico</option>
-                        <option value="planta">Planta</option>
-                        <option value="gelo">Gelo</option>
-                        <option value="lutador">Lutador</option>
-                        <option value="venenoso">Venenoso</option>
-                        <option value="terra">Terra</option>
-                        <option value="voador">Voador</option>
-                        <option value="psiquico">Psíquico</option>
-                        <option value="inseto">Inseto</option>
-                        <option value="pedra">Pedra</option>
-                        <option value="fantasma">Fantasma</option>
-                        <option value="dragao">Dragão</option>
-                        <option value="sombrio">Sombrio</option>
-                        <option value="aço">Aço</option>
-                        <option value="fada">Fada</option>
-                    </select>
-                </div>
-                <button class="botao" type="submit">Adicionar ao Time</button>
-            </form>
-        </section>
-    </main>
-    <footer class="rodape">
-        Projeto de Linguagens de Script para Web - José Miguel, Pedro Cartaxo, Raul Alves e Rodrigo Cardoso
-    </footer>
-    <script src="js/app.js"></script>
-    <script src="js/armazenamento.js"></script>
-    <script src="js/componentes.js"></script>
     <script src="js/dados.js"></script>
     <script src="js/elementos.js"></script>
+    <script src="js/armazenamento.js"></script>
     <script src="js/preferencias.js"></script>
+    <script src="js/CompCards.js"></script>
+    <script src="js/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PokéTime — Gerenciador de equipe</title>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <style>
+    :root {
+      --cor-papel: #FAF7ED;
+      --cor-tinta: #202922;
+      --cor-verde: #315F46;
+      --fundo: var(--cor-papel);
+      --texto: var(--cor-tinta);
+      --destaque: var(--cor-verde);
+      --borda: color-mix(in srgb, var(--texto) 22%, transparent);
+      --superficie: color-mix(in srgb, var(--destaque) 5%, var(--fundo));
+      --suave: color-mix(in srgb, var(--destaque) 10%, var(--fundo));
+      color-scheme: light;
+      font-family: Inter, system-ui, sans-serif;
+    }
+
+    :root[data-tema="escuro"] {
+      --fundo: var(--cor-tinta);
+      --texto: var(--cor-papel);
+      --destaque: var(--cor-papel);
+      --superficie: color-mix(in srgb, var(--cor-verde) 25%, var(--fundo));
+      --suave: color-mix(in srgb, var(--cor-verde) 52%, var(--fundo));
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--fundo);
+      color: var(--texto);
+    }
+    button, input, select { font: inherit; }
+    button, input, select {
+      min-height: 42px;
+      padding: 0 12px;
+      border: 1px solid var(--borda);
+      border-radius: 8px;
+      background: var(--fundo);
+      color: var(--texto);
+    }
+    button { cursor: pointer; font-weight: 600; }
+    button:hover { background: var(--suave); }
+    :focus-visible { outline: 2px solid var(--destaque); outline-offset: 3px; }
+
+    .largura { width: min(1280px, calc(100% - 48px)); margin-inline: auto; }
+    #cabecalho { border-bottom: 1px solid var(--borda); }
+    #rodape { border-top: 1px solid var(--borda); }
+    .barra {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-block: 10px;
+    }
+    .marca { display: inline-flex; align-items: center; gap: 10px; }
+    #nome-sistema { font-size: 23px; letter-spacing: -.04em; }
+    .marca-icone { color: var(--destaque); font-size: 25px; }
+    .acoes-topo { display: flex; align-items: center; gap: 20px; }
+    .rotulo {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      color: var(--destaque);
+    }
+
+    #tela-principal { flex: 1; padding-block: 30px 48px; }
+    #mensagem {
+      min-height: 240px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 9px;
+      border-radius: 16px;
+      color: var(--cor-papel);
+      background: var(--cor-verde);
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    #mensagem::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 0 auto;
+      width: 40%;
+      color: var(--cor-papel);
+      opacity: .25;
+      background:
+        radial-gradient(circle, transparent 18px, currentColor 19px 20px,
+          transparent 21px 81px, currentColor 82px 83px,
+          transparent 84px 96px, currentColor 97px 98px, transparent 99px),
+        linear-gradient(transparent 49.5%, currentColor 50%, transparent 50.5%);
+    }
+    #mensagem .rotulo {
+      padding: 5px 8px;
+      border-radius: 5px;
+      background: color-mix(in srgb, var(--cor-papel) 14%, transparent);
+      color: inherit;
+    }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(32px, 4vw, 51px); letter-spacing: -.045em; }
+    #mensagem p { max-width: 60ch; line-height: 1.55; }
+
+    #conteudo-principal {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+      margin-top: 34px;
+    }
+    #form-cadastro {
+      display: grid;
+      gap: 14px;
+      padding: 22px;
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      background: var(--superficie);
+    }
+    #form-cadastro h2 { margin-block: 4px; font-size: 23px; }
+    #form-cadastro p { font-size: 13px; line-height: 1.5; }
+    .campo { display: grid; gap: 5px; font-size: 13px; font-weight: 600; }
+    .principal { background: var(--cor-verde); color: var(--cor-papel); }
+    .principal:hover { background: color-mix(in srgb, var(--cor-verde) 83%, var(--cor-tinta)); }
+
+    #equipe { display: grid; gap: 17px; }
+    .cabecalho-equipe, .linha-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    #titulo-equipe { font-size: 29px; letter-spacing: -.035em; }
+    #contador, .tipo-pokemon {
+      padding: 5px 9px;
+      border-radius: 6px;
+      background: var(--suave);
+      color: var(--destaque);
+      font-size: 12px;
+    }
+    .barra-ferramentas { display: grid; grid-template-columns: 1fr 181px; gap: 12px; }
+    .barra-ferramentas input { min-width: 0; }
+    #lista-pokemon { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card-pokemon { overflow: hidden; border: 1px solid var(--borda); border-radius: 12px; }
+    .painel-pokedex {
+      height: 158px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle, transparent 57px, var(--borda) 58px, transparent 59px),
+        var(--suave);
+    }
+    .painel-pokedex img { width: 130px; height: 130px; object-fit: contain; image-rendering: pixelated; filter: grayscale(1); }
+    .sem-sprite { font-size: 38px; color: var(--destaque); }
+    [hidden] { display: none !important; }
+    .dados-pokemon { display: grid; gap: 9px; padding: 15px 16px; }
+    .titulo-pokemon { font-size: 21px; overflow-wrap: anywhere; }
+    .numero-pokedex { color: var(--destaque); white-space: nowrap; }
+    .informacoes-pokemon { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+    .acoes-card { display: flex; gap: 8px; }
+    .acoes-card button { flex: 1; min-height: 38px; padding-inline: 6px; font-size: 13px; }
+    #texto-nota, #rodape { font-size: 13px; }
+
+    @media (max-width: 1000px) {
+      #lista-pokemon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      #conteudo-principal { grid-template-columns: 1fr; }
+      .acoes-topo .rotulo { display: none; }
+    }
+    @media (max-width: 480px) {
+      .largura { width: calc(100% - 32px); }
+      #mensagem { padding: 22px; }
+      #lista-pokemon, .barra-ferramentas { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header id="cabecalho">
+    <div class="largura barra">
+      <strong id="nome-sistema" class="marca">
+        <span class="marca-icone" aria-hidden="true">◉</span> PokéTime
+      </strong>
+      <div class="acoes-topo">
+        <span class="rotulo">Gerenciador de equipe</span>
+        <button id="botao-tema" type="button">☾ Tema escuro</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="tela-principal" class="largura">
+    <section id="mensagem" aria-labelledby="titulo-pagina">
+      <span class="rotulo">Registro de treinador</span>
+      <h1 id="titulo-pagina">Monte seu time Pokémon</h1>
+      <p>Cadastre seus Pokémon, acompanhe seus níveis e organize sua equipe em um só lugar.</p>
+    </section>
+
+    <div id="conteudo-principal">
+      <form id="form-cadastro" aria-labelledby="titulo-cadastro">
+        <div>
+          <span class="rotulo">Cadastro</span>
+          <h2 id="titulo-cadastro">Novo Pokémon</h2>
+          <p id="descricao-cadastro">Preencha os dados para adicionar um Pokémon ao time.</p>
+        </div>
+        <label class="campo" for="nome">Nome
+          <input id="nome" maxlength="40" required placeholder="Ex.: Pikachu">
+        </label>
+        <label class="campo" for="tipo">Tipo
+          <select id="tipo" required>
+            <option value="">Selecione um tipo</option>
+          </select>
+        </label>
+        <label class="campo" for="nivel">Nível
+          <input id="nivel" type="number" min="1" max="100" step="1"
+                 required placeholder="Ex.: 25">
+        </label>
+        <button id="btn-adicionar" class="principal" type="submit">＋ Adicionar ao time</button>
+        <button id="btn-cancelar" type="button" hidden>Cancelar edição</button>
+      </form>
+
+      <section id="equipe" aria-labelledby="titulo-equipe">
+        <div class="cabecalho-equipe">
+          <div>
+            <span class="rotulo">Sua coleção</span>
+            <h2 id="titulo-equipe">Meu time</h2>
+          </div>
+          <span id="contador"><strong id="total-pokemon">03</strong> Pokémon</span>
+        </div>
+        <div class="barra-ferramentas">
+          <input id="busca" type="search" aria-label="Buscar por nome"
+                 placeholder="Buscar por nome">
+          <select id="filtro" aria-label="Filtrar por tipo">
+            <option value="">Todos os tipos</option>
+          </select>
+        </div>
+        <div id="lista-pokemon"></div>
+        <p id="texto-nota" role="status"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer id="rodape">
+    <div class="largura barra">
+      <strong class="marca"><span class="marca-icone" aria-hidden="true">◉</span> PokéTime</strong>
+      <div><span class="rotulo">Integrantes</span> ·
+        <span id="nomes-grupo">Nome 1 / Nome 2 / Nome 3</span>
+      </div>
+    </div>
+  </footer>
+
+  <template id="card-pokemon">
+    <article class="card-pokemon">
+      <div class="painel-pokedex">
+        <img alt="" hidden>
+        <span class="sem-sprite" aria-hidden="true">◉</span>
+      </div>
+      <div class="dados-pokemon">
+        <div class="linha-card">
+          <h3 class="titulo-pokemon"></h3>
+          <small class="numero-pokedex"></small>
+        </div>
+        <p class="informacoes-pokemon">
+          <span class="tipo-pokemon"></span>
+          <span class="nivel-pokemon"></span>
+        </p>
+        <div class="acoes-card">
+          <button type="button" data-acao="editar">Editar</button>
+          <button type="button" data-acao="remover">Remover</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const iniciais = [
+      { id: 1, nome: "Pikachu", tipo: "Elétrico", nivel: 25, dex: 25 },
+      { id: 2, nome: "Charmander", tipo: "Fogo", nivel: 16, dex: 4 },
+      { id: 3, nome: "Squirtle", tipo: "Água", nivel: 12, dex: 7 }
+    ];
+    const tipos = [
+      "Aço", "Água", "Dragão", "Elétrico", "Fada", "Fantasma", "Fogo",
+      "Gelo", "Inseto", "Lutador", "Normal", "Pedra", "Planta",
+      "Psíquico", "Sombrio", "Terrestre", "Venenoso", "Voador"
+    ];
+
+    function ler(chave, padrao) {
+      try { return JSON.parse(localStorage.getItem(chave)) ?? padrao; }
+      catch { return padrao; }
+    }
+    function salvar(chave, valor) {
+      try { localStorage.setItem(chave, JSON.stringify(valor)); }
+      catch { /* O site continua funcionando sem armazenamento. */ }
+    }
+
+    let time = ler("poketime-time", iniciais);
+    let editando = null;
+    const sprites = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/";
+    const normalizar = texto => texto.trim().toLowerCase()
+      .normalize("NFD").replace(/\p{Diacritic}/gu, "");
+
+    for (const tipo of tipos) {
+      $("tipo").add(new Option(tipo, tipo));
+      $("filtro").add(new Option(tipo, tipo));
+    }
+
+    function renderizar() {
+      const busca = normalizar($("busca").value);
+      const filtro = $("filtro").value;
+      const visiveis = time.filter(p =>
+        normalizar(p.nome).includes(busca) && (!filtro || p.tipo === filtro)
+      );
+
+      $("total-pokemon").textContent = String(time.length).padStart(2, "0");
+      $("texto-nota").textContent = !visiveis.length
+        ? (time.length ? "Nenhum Pokémon corresponde à busca." : "Seu time ainda está vazio.")
+        : busca || filtro
+          ? `Exibindo ${visiveis.length} de ${time.length} Pokémon.`
+          : time.length === 1
+            ? "1 Pokémon cadastrado no seu time."
+            : `${time.length} Pokémon cadastrados no seu time.`;
+
+      const lista = $("lista-pokemon");
+      lista.replaceChildren();
+
+      for (const pokemon of visiveis) {
+        const card = $("card-pokemon").content.cloneNode(true);
+        card.querySelector("article").dataset.id = pokemon.id;
+        card.querySelector(".titulo-pokemon").textContent = pokemon.nome;
+        card.querySelector(".tipo-pokemon").textContent = pokemon.tipo;
+        card.querySelector(".nivel-pokemon").textContent = `Nível ${pokemon.nivel}`;
+
+        if (pokemon.dex) {
+          card.querySelector(".numero-pokedex").textContent =
+            `Nº ${String(pokemon.dex).padStart(3, "0")}`;
+          const img = card.querySelector("img");
+          const reserva = card.querySelector(".sem-sprite");
+          img.addEventListener("load", () => {
+            img.hidden = false;
+            reserva.hidden = true;
+          }, { once: true });
+          img.src = `${sprites}${pokemon.dex}.png`;
+        }
+        lista.append(card);
+      }
+    }
+
+    function encerrarEdicao() {
+      editando = null;
+      $("form-cadastro").reset();
+      $("titulo-cadastro").textContent = "Novo Pokémon";
+      $("descricao-cadastro").textContent = "Preencha os dados para adicionar um Pokémon ao time.";
+      $("btn-adicionar").textContent = "＋ Adicionar ao time";
+      $("btn-cancelar").hidden = true;
+    }
+
+    $("form-cadastro").addEventListener("submit", evento => {
+      evento.preventDefault();
+      const nome = $("nome").value.trim();
+      if (!nome) {
+        $("nome").setCustomValidity("Digite um nome para o Pokémon.");
+        $("nome").reportValidity();
+        return;
+      }
+
+      const dados = { nome, tipo: $("tipo").value, nivel: Number($("nivel").value) };
+      const original = iniciais.find(p => normalizar(p.nome) === normalizar(nome));
+      dados.dex = original?.dex ?? null;
+
+      if (editando === null) {
+        const id = Math.max(0, ...time.map(p => p.id)) + 1;
+        time.push({ id, ...dados });
+      } else {
+        time = time.map(p => p.id === editando ? { ...p, ...dados } : p);
+      }
+
+      salvar("poketime-time", time);
+      encerrarEdicao();
+      renderizar();
+    });
+
+    $("lista-pokemon").addEventListener("click", evento => {
+      const botao = evento.target.closest("button[data-acao]");
+      if (!botao) return;
+      const id = Number(botao.closest("article").dataset.id);
+      const pokemon = time.find(p => p.id === id);
+      if (!pokemon) return;
+
+      if (botao.dataset.acao === "remover") {
+        if (!confirm(`Remover ${pokemon.nome} do time?`)) return;
+        time = time.filter(p => p.id !== id);
+        if (editando === id) encerrarEdicao();
+        salvar("poketime-time", time);
+        renderizar();
+        $("busca").focus();
+        return;
+      }
+
+      editando = id;
+      $("nome").value = pokemon.nome;
+      $("nome").setCustomValidity("");
+      $("tipo").value = pokemon.tipo;
+      $("nivel").value = pokemon.nivel;
+      $("titulo-cadastro").textContent = "Editar Pokémon";
+      $("descricao-cadastro").textContent = "Altere os dados e salve as mudanças.";
+      $("btn-adicionar").textContent = "Salvar alterações";
+      $("btn-cancelar").hidden = false;
+      $("nome").focus();
+    });
+
+    $("nome").addEventListener("input", () => $("nome").setCustomValidity(""));
+    $("busca").addEventListener("input", renderizar);
+    $("filtro").addEventListener("change", renderizar);
+    $("btn-cancelar").addEventListener("click", () => {
+      encerrarEdicao();
+      $("nome").focus();
+    });
+
+    function aplicarTema(tema) {
+      document.documentElement.dataset.tema = tema;
+      $("botao-tema").textContent = tema === "escuro" ? "☀ Tema claro" : "☾ Tema escuro";
+    }
+    $("botao-tema").addEventListener("click", () => {
+      const tema = document.documentElement.dataset.tema === "escuro" ? "claro" : "escuro";
+      aplicarTema(tema);
+      salvar("poketime-tema", tema);
+    });
+
+    aplicarTema(ler("poketime-tema", "claro"));
+    renderizar();
+  </script>
+</body>
+</html>

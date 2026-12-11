@@ -1,0 +1,179 @@
+    :root {
+      --cor-papel: #FAF7ED;
+      --cor-tinta: #202922;
+      --cor-verde: #315F46;
+      --fundo: var(--cor-papel);
+      --texto: var(--cor-tinta);
+      --destaque: var(--cor-verde);
+      --borda: color-mix(in srgb, var(--texto) 22%, transparent);
+      --superficie: color-mix(in srgb, var(--destaque) 5%, var(--fundo));
+      --suave: color-mix(in srgb, var(--destaque) 10%, var(--fundo));
+      color-scheme: light;
+      font-family: Inter, system-ui, sans-serif;
+    }
+
+    :root[data-tema="escuro"] {
+      --fundo: var(--cor-tinta);
+      --texto: var(--cor-papel);
+      --destaque: var(--cor-papel);
+      --superficie: color-mix(in srgb, var(--cor-verde) 25%, var(--fundo));
+      --suave: color-mix(in srgb, var(--cor-verde) 52%, var(--fundo));
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--fundo);
+      color: var(--texto);
+    }
+    button, input, select { font: inherit; }
+    button, input, select {
+      min-height: 42px;
+      padding: 0 12px;
+      border: 1px solid var(--borda);
+      border-radius: 8px;
+      background: var(--fundo);
+      color: var(--texto);
+    }
+    button { cursor: pointer; font-weight: 600; }
+    button:hover { background: var(--suave); }
+    :focus-visible { outline: 2px solid var(--destaque); outline-offset: 3px; }
+
+    .largura { width: min(1280px, calc(100% - 48px)); margin-inline: auto; }
+    #cabecalho { border-bottom: 1px solid var(--borda); }
+    #rodape { border-top: 1px solid var(--borda); }
+    .barra {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-block: 10px;
+    }
+    .marca { display: inline-flex; align-items: center; gap: 10px; }
+    #nome-sistema { font-size: 23px; letter-spacing: -.04em; }
+    .marca-icone { color: var(--destaque); font-size: 25px; }
+    .acoes-topo { display: flex; align-items: center; gap: 20px; }
+    .rotulo {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      color: var(--destaque);
+    }
+
+    #tela-principal { flex: 1; padding-block: 30px 48px; }
+    #mensagem {
+      min-height: 240px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 9px;
+      border-radius: 16px;
+      color: var(--cor-papel);
+      background: var(--cor-verde);
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    #mensagem::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 0 auto;
+      width: 40%;
+      color: var(--cor-papel);
+      opacity: .25;
+      background:
+        radial-gradient(circle, transparent 18px, currentColor 19px 20px,
+          transparent 21px 81px, currentColor 82px 83px,
+          transparent 84px 96px, currentColor 97px 98px, transparent 99px),
+        linear-gradient(transparent 49.5%, currentColor 50%, transparent 50.5%);
+    }
+    #mensagem .rotulo {
+      padding: 5px 8px;
+      border-radius: 5px;
+      background: color-mix(in srgb, var(--cor-papel) 14%, transparent);
+      color: inherit;
+    }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(32px, 4vw, 51px); letter-spacing: -.045em; }
+    #mensagem p { max-width: 60ch; line-height: 1.55; }
+
+    #conteudo-principal {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+      margin-top: 34px;
+    }
+    #form-cadastro {
+      display: grid;
+      gap: 14px;
+      padding: 22px;
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      background: var(--superficie);
+    }
+    #form-cadastro h2 { margin-block: 4px; font-size: 23px; }
+    #form-cadastro p { font-size: 13px; line-height: 1.5; }
+    .campo { display: grid; gap: 5px; font-size: 13px; font-weight: 600; }
+    .principal { background: var(--cor-verde); color: var(--cor-papel); }
+    .principal:hover { background: color-mix(in srgb, var(--cor-verde) 83%, var(--cor-tinta)); }
+
+    #equipe { display: grid; gap: 17px; }
+    .cabecalho-equipe, .linha-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    #titulo-equipe { font-size: 29px; letter-spacing: -.035em; }
+    #contador, .tipo-pokemon {
+      padding: 5px 9px;
+      border-radius: 6px;
+      background: var(--suave);
+      color: var(--destaque);
+      font-size: 12px;
+    }
+    .barra-ferramentas { display: grid; grid-template-columns: 1fr 181px; gap: 12px; }
+    .barra-ferramentas input { min-width: 0; }
+    #lista-pokemon { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card-pokemon { overflow: hidden; border: 1px solid var(--borda); border-radius: 12px; }
+    .painel-pokedex {
+      height: 158px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle, transparent 57px, var(--borda) 58px, transparent 59px),
+        var(--suave);
+    }
+    .painel-pokedex img { width: 130px; height: 130px; object-fit: contain; image-rendering: pixelated; filter: grayscale(1); }
+    .sem-sprite { font-size: 38px; color: var(--destaque); }
+    [hidden] { display: none !important; }
+    .dados-pokemon { display: grid; gap: 9px; padding: 15px 16px; }
+    .titulo-pokemon { font-size: 21px; overflow-wrap: anywhere; }
+    .numero-pokedex { color: var(--destaque); white-space: nowrap; }
+    .informacoes-pokemon { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+    .acoes-card { display: flex; gap: 8px; }
+    .acoes-card button { flex: 1; min-height: 38px; padding-inline: 6px; font-size: 13px; }
+    #texto-nota, #rodape { font-size: 13px; }
+
+    @media (max-width: 1000px) {
+      #lista-pokemon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      #conteudo-principal { grid-template-columns: 1fr; }
+      .acoes-topo .rotulo { display: none; }
+    }
+    @media (max-width: 480px) {
+      .largura { width: calc(100% - 32px); }
+      #mensagem { padding: 22px; }
+      #lista-pokemon, .barra-ferramentas { grid-template-columns: 1fr; }
+    }
