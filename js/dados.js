@@ -11,5 +11,3 @@ const TIPOS = [
     "Gelo", "Inseto", "Lutador", "Normal", "Normal/Voador", "Pedra",
     "Planta", "Psíquico", "Sombrio", "Terrestre", "Venenoso", "Voador"
 ];
-
-let itens = lerItens();
