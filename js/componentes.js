@@ -110,14 +110,10 @@ btnCancelar.addEventListener("click", () => {
     nome.focus();
 });
 
-function aplicarTema(tema) {
-    document.documentElement.dataset.tema = tema;
-    botaoTema.textContent = tema === "escuro" ? "☀ Tema claro" : "☾ Tema escuro";
-}
 
 botaoTema.addEventListener("click", () => {
     const tema = document.documentElement.dataset.tema === "escuro" ? "claro" : "escuro";
-    aplicarTema(tema);
+    aplicarPreferencias(tema);
     try {
         localStorage.setItem("poketime-tema", tema);
     } catch {
@@ -132,4 +128,4 @@ try {
     temaInicial = "claro";
 }
 
-aplicarTema(temaInicial);
+aplicarPreferencias(temaInicial);
