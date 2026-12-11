@@ -34,6 +34,11 @@ function criarCard(item) {
     return card;
 }
 
+function renderizarLista(dados) {
+    lista.replaceChildren();
+    dados.forEach(item => lista.appendChild(criarCard(item)));
+}
+
 function aplicarFiltros() {
     const textoBusca = busca.value.trim().toLowerCase()
         .normalize("NFD").replace(/\p{Diacritic}/gu, "");
@@ -57,3 +62,13 @@ function aplicarFiltros() {
 
     renderizarLista(visiveis);
 }
+
+function renderizar(dados) {
+    itens = Array.isArray(dados) ? dados : itens;
+    aplicarFiltros();
+}
+
+busca.addEventListener("input", aplicarFiltros);
+filtro.addEventListener("change", aplicarFiltros);
+
+renderizar(itens);
