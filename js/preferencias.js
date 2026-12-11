@@ -14,3 +14,18 @@ function aplicarPreferencias(tema) {
     document.documentElement.dataset.tema = tema;
     botaoTema.textContent = tema === "escuro" ? "☀ Tema claro" : "☾ Tema escuro";
 }
+
+function darBoasVindas() {
+    const ultima = lerCookie("ultimaVisita");
+    let texto = "Bem-vindo(a) ao PokéTime! Esta é a sua primeira visita.";
+
+    if (ultima) {
+        const data = new Date(Number(ultima));
+        if (!isNaN(data)) {
+            texto = `Bem-vindo(a) de volta! Última visita: ${data.toLocaleDateString("pt-BR")}.`;
+        }
+    }
+
+    boasVindas.textContent = texto;
+    gravarCookie("ultimaVisita", Date.now(), 30);
+}

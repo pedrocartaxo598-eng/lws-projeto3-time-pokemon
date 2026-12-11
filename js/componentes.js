@@ -128,4 +128,5 @@ try {
     temaInicial = "claro";
 }
 
+
 aplicarPreferencias(temaInicial);

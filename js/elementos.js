@@ -26,3 +26,4 @@ const textoNota = obterElemento("texto-nota");
 const rodape = obterElemento("rodape");
 const nomesGrupo = obterElemento("nomes-grupo");
 const cardPokemon = obterElemento("card-pokemon");
+const boasVindas = obterElemento("boas-vindas");

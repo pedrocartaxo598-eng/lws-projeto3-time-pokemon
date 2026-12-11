@@ -72,3 +72,4 @@ busca.addEventListener("input", aplicarFiltros);
 filtro.addEventListener("change", aplicarFiltros);
 
 renderizar(itens);
+darBoasVindas()
